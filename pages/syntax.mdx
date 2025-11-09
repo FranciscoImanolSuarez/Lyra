@@ -1,0 +1,298 @@
+# Syntax Guide
+
+This guide covers all Lyra syntax features from basic data types to advanced prompt structures.
+
+## Basic Data Types
+
+### Strings
+
+```text
+# Simple string
+message:str: Hello World
+
+# Multi-line string
+description:str: >
+  This is a long description
+  that spans multiple lines
+  and will be joined with spaces.
+
+# Literal multi-line
+poem:str: |
+  Roses are red
+  Violets are blue
+  Lyra is readable
+  And efficient too
+```
+
+### Numbers
+
+```text
+# Integer
+count:num: 42
+
+# Decimal
+price:num: 29.99
+
+# Scientific notation
+large:num: 1.5e6
+```
+
+### Booleans
+
+```text
+active:bool: true
+enabled:bool: false
+
+# Case insensitive
+debug:bool: True
+verbose:bool: FALSE
+```
+
+### Dates
+
+```text
+created:date: 2024-01-15
+updated:date: 2024-01-15T14:30:00Z
+birthday:date: 1990-05-25
+```
+
+## Collections
+
+### Lists
+
+```text
+# Simple list
+colors:list:
+  - red
+  - green
+  - blue
+
+# Typed list items
+scores:
+  - subject:str: Math
+    grade:num: 95
+  - subject:str: Science
+    grade:num: 87
+
+# Inline list (compact)
+tags:list: [python, javascript, rust]
+```
+
+### Objects
+
+```text
+user:
+  name:str: Alice
+  age:num: 28
+  address:
+    street:str: 123 Main St
+    city:str: New York
+    zip:str: 10001
+```
+
+### Tables
+
+Tables are Lyra's special feature for efficient data representation:
+
+```text
+# Basic table
+employees:
+  fields: id:num, name:str, department:str, salary:num
+  rows:
+    - 1, Alice Johnson, Engineering, 95000
+    - 2, Bob Smith, Marketing, 75000
+    - 3, Carol Davis, Design, 80000
+
+# Table with mixed types
+products:
+  fields: id:num, name:str, price:num, available:bool, tags:list
+  rows:
+    - 1, Laptop, 899.99, true, [electronics, computers]
+    - 2, Mouse, 29.99, false, [electronics, accessories]
+```
+
+**JSON Equivalent:**
+
+```json
+{
+  "employees": [
+    {"id": 1, "name": "Alice Johnson", "department": "Engineering", "salary": 95000},
+    {"id": 2, "name": "Bob Smith", "department": "Marketing", "salary": 75000},
+    {"id": 3, "name": "Carol Davis", "department": "Design", "salary": 80000}
+  ]
+}
+```
+
+## Type System
+
+### Type Annotations
+
+```text
+# Basic types
+name:str: Alice
+age:num: 25
+active:bool: true
+created:date: 2024-01-15
+tags:list: [dev, python]
+profile:obj: {theme: dark}
+
+# Optional typing (inferred)
+name: Alice        # inferred as str
+age: 25           # inferred as num
+active: true      # inferred as bool
+```
+
+### Schema Definitions
+
+```text
+# Define schema once, use multiple times
+user_schema:
+  fields: id:num, name:str, email:str, active:bool
+
+active_users:
+  fields: id:num, name:str, email:str, active:bool
+  rows:
+    - 1, alice@example.com, Alice, true
+    - 2, bob@example.com, Bob, true
+
+# Reference schemas
+new_user:
+  schema: user_schema
+  data:
+    id:num: 3
+    name:str: Carol
+    email:str: carol@example.com
+    active:bool: true
+```
+
+## Prompt Blocks
+
+Lyra includes special reserved blocks for prompt engineering:
+
+### Basic Prompt Structure
+
+```text
+system:
+  role:str: helpful assistant
+  style:str: concise and accurate
+  constraints:list:
+    - always respond in valid Lyra
+    - maintain data accuracy
+
+task:
+  goal:str: extract product information
+  input_format:str: unstructured text
+  output_format:str: lyra table
+
+schema:
+  fields: name:str, brand:str, price:num, category:str
+
+input:str: >
+  I'm looking at the new iPhone 15 Pro for $999
+  and the Samsung Galaxy S24 priced at $849.
+
+output:
+  products:
+    fields: name:str, brand:str, price:num, category:str
+    rows:
+      - iPhone 15 Pro, Apple, 999, smartphone
+      - Galaxy S24, Samsung, 849, smartphone
+```
+
+## Compact Mode (Lyra-C)
+
+For production environments where token count matters:
+
+### Alias Mapping
+
+```text
+# Block aliases
+system → sys
+task → tsk
+schema → sch
+input → inp
+output → out
+
+# Field aliases
+role → r
+goal → g
+fields → f
+rows → rs
+
+# Type aliases
+str → s
+num → n
+bool → b
+list → l
+obj → o
+```
+
+### Before (Standard Lyra)
+
+```text
+system:
+  role:str: data extractor
+  temperature:num: 0.3
+  constraints:list:
+    - respond in valid format
+    - maintain accuracy
+
+schema:
+  fields: name:str, price:num, available:bool
+```
+
+### After (Lyra-C)
+
+```text
+sys:
+  r:s: data extractor
+  temp:n: 0.3
+  c:l: [respond in valid format, maintain accuracy]
+
+sch:
+  f: name:s, price:n, available:b
+```
+
+## Comments and Documentation
+
+```text
+# This is a comment
+user:
+  name:str: Alice  # Inline comment
+  # User's age in years
+  age:num: 28
+
+# Multi-line comments
+###
+This is a configuration for
+user authentication system
+###
+auth:
+  enabled:bool: true
+```
+
+## Error Tolerance
+
+Lyra parsers should handle common variations:
+
+```text
+# Flexible spacing
+user : name : Alice
+user:name:Alice
+user:  name  :  Alice
+
+# Mixed quotes
+message:str: "Hello"
+message:str: 'Hello'
+message:str: Hello
+
+# Optional trailing commas
+tags:list:
+  - python,
+  - javascript,
+
+# Mixed indentation (tabs/spaces)
+user:
+    name: Alice
+	age: 25
+```

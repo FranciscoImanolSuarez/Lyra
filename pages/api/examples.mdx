@@ -1,0 +1,512 @@
+# API Examples
+
+Practical examples of using Lyra APIs and tools in real-world scenarios.
+
+import MarkdownToLyraConverter from '../../components/MarkdownToLyraConverter'
+
+## Markdown to Lyra Converter API
+
+**Endpoint:** `POST /api/markdown-to-lyra`
+
+Convert markdown prompts to Lyra format with real-time streaming.
+
+**Features:**
+- Real-time streaming conversion
+- Automatic section detection
+- Schema inference
+- Error handling and recovery
+
+**Request:**
+```bash
+curl -X POST http://localhost:3000/api/markdown-to-lyra \
+  -H "Content-Type: application/json" \
+  -d '{"markdown": "## System\nYou are an assistant..."}'
+```
+
+**Response:** Streaming text/plain with Lyra format
+
+## Interactive Converter
+
+Try the live Markdown to Lyra converter below:
+
+<MarkdownToLyraConverter />
+
+## Code Examples
+
+### Basic JavaScript Usage
+
+```javascript
+// Simple conversion
+async function convertToLyra(markdown) {
+  const response = await fetch('/api/markdown-to-lyra', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ markdown })
+  })
+
+  return await response.text()
+}
+
+const markdown = `
+## System
+You are a helpful assistant
+
+## Task
+Summarize the following text
+
+## Input
+Long text to summarize...
+`
+
+const lyra = await convertToLyra(markdown)
+console.log(lyra)
+```
+
+### React Component with Streaming
+
+```typescript
+import React, { useState } from 'react'
+
+function LyraConverter() {
+  const [input, setInput] = useState('')
+  const [output, setOutput] = useState('')
+  const [loading, setLoading] = useState(false)
+
+  const convert = async () => {
+    setLoading(true)
+    setOutput('')
+
+    try {
+      const response = await fetch('/api/markdown-to-lyra', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ markdown: input })
+      })
+
+      const reader = response.body!.getReader()
+      const decoder = new TextDecoder()
+
+      while (true) {
+        const { done, value } = await reader.read()
+        if (done) break
+
+        const chunk = decoder.decode(value, { stream: true })
+        setOutput(prev => prev + chunk)
+      }
+    } catch (error) {
+      console.error('Conversion failed:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <div className="grid grid-cols-2 gap-4">
+      <div>
+        <textarea
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          placeholder="Enter markdown here..."
+          className="w-full h-64 p-3 border rounded"
+        />
+        <button
+          onClick={convert}
+          disabled={loading}
+          className="mt-2 px-4 py-2 bg-blue-500 text-white rounded"
+        >
+          {loading ? 'Converting...' : 'Convert'}
+        </button>
+      </div>
+      <pre className="p-3 bg-gray-100 rounded h-64 overflow-auto">
+        {output}
+      </pre>
+    </div>
+  )
+}
+```
+
+### Python Integration
+
+```python
+import requests
+import json
+
+class LyraConverter:
+    def __init__(self, base_url="http://localhost:3000"):
+        self.base_url = base_url
+
+    def convert_markdown(self, markdown_text):
+        """Convert markdown to Lyra format"""
+        response = requests.post(
+            f"{self.base_url}/api/markdown-to-lyra",
+            headers={"Content-Type": "application/json"},
+            json={"markdown": markdown_text},
+            stream=True
+        )
+
+        if response.status_code != 200:
+            raise Exception(f"API Error: {response.status_code}")
+
+        result = ""
+        for chunk in response.iter_content(chunk_size=1024, decode_unicode=True):
+            if chunk:
+                result += chunk
+
+        return result
+
+    def convert_with_callback(self, markdown_text, on_chunk=None):
+        """Convert with streaming callback"""
+        response = requests.post(
+            f"{self.base_url}/api/markdown-to-lyra",
+            headers={"Content-Type": "application/json"},
+            json={"markdown": markdown_text},
+            stream=True
+        )
+
+        result = ""
+        for chunk in response.iter_content(chunk_size=1024, decode_unicode=True):
+            if chunk:
+                result += chunk
+                if on_chunk:
+                    on_chunk(chunk, result)
+
+        return result
+
+# Usage examples
+converter = LyraConverter()
+
+# Simple conversion
+markdown = """
+## System
+You are a data extraction specialist
+
+## Task
+Extract product information
+
+## Schema
+- name (string)
+- price (number)
+- brand (string)
+
+## Input
+iPhone 15 Pro - $999 from Apple
+Samsung Galaxy S24 - $849 from Samsung
+"""
+
+lyra_result = converter.convert_markdown(markdown)
+print(lyra_result)
+
+# With streaming callback
+def print_chunk(chunk, full_result):
+    print(f"Received: {chunk}", end="", flush=True)
+
+converter.convert_with_callback(markdown, print_chunk)
+```
+
+### Node.js Express Integration
+
+```typescript
+import express from 'express'
+import fetch from 'node-fetch'
+
+const app = express()
+app.use(express.json())
+
+// Proxy endpoint that adds validation
+app.post('/api/convert-prompt', async (req, res) => {
+  const { markdown, validate = true } = req.body
+
+  if (!markdown) {
+    return res.status(400).json({ error: 'Markdown required' })
+  }
+
+  try {
+    // Convert to Lyra
+    const response = await fetch('http://localhost:3000/api/markdown-to-lyra', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ markdown })
+    })
+
+    if (!response.ok) {
+      throw new Error(`Conversion failed: ${response.statusText}`)
+    }
+
+    const lyraResult = await response.text()
+
+    // Optional validation
+    if (validate) {
+      const isValid = validateLyraFormat(lyraResult)
+      if (!isValid) {
+        return res.status(422).json({
+          error: 'Generated Lyra format is invalid',
+          result: lyraResult
+        })
+      }
+    }
+
+    res.json({
+      success: true,
+      input: markdown,
+      output: lyraResult,
+      metadata: {
+        timestamp: new Date().toISOString(),
+        input_length: markdown.length,
+        output_length: lyraResult.length,
+        compression_ratio: (1 - lyraResult.length / markdown.length).toFixed(3)
+      }
+    })
+
+  } catch (error) {
+    res.status(500).json({
+      error: 'Conversion failed',
+      details: error.message
+    })
+  }
+})
+
+function validateLyraFormat(lyra: string): boolean {
+  // Basic validation - check for required structure
+  const hasSystem = lyra.includes('system:')
+  const hasTask = lyra.includes('task:')
+  const hasValidIndentation = !lyra.match(/^\s*[^ ].*:/gm)?.some(line =>
+    !line.match(/^\s{0,2}[^:]+:/)
+  )
+
+  return hasSystem && hasTask && hasValidIndentation
+}
+
+app.listen(3001, () => {
+  console.log('Validation proxy running on port 3001')
+})
+```
+
+### Batch Processing
+
+```typescript
+// Process multiple markdown files
+async function batchConvert(markdownFiles: string[]) {
+  const results = []
+
+  for (const [index, markdown] of markdownFiles.entries()) {
+    console.log(`Converting file ${index + 1}/${markdownFiles.length}`)
+
+    try {
+      const response = await fetch('/api/markdown-to-lyra', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ markdown })
+      })
+
+      if (response.ok) {
+        const lyra = await response.text()
+        results.push({ success: true, input: markdown, output: lyra })
+      } else {
+        results.push({
+          success: false,
+          input: markdown,
+          error: `HTTP ${response.status}`
+        })
+      }
+    } catch (error) {
+      results.push({
+        success: false,
+        input: markdown,
+        error: error.message
+      })
+    }
+
+    // Rate limiting
+    await new Promise(resolve => setTimeout(resolve, 100))
+  }
+
+  return results
+}
+
+// Usage
+const files = [
+  'prompt1.md',
+  'prompt2.md',
+  'prompt3.md'
+].map(file => fs.readFileSync(file, 'utf8'))
+
+const results = await batchConvert(files)
+console.log(`Converted ${results.filter(r => r.success).length}/${results.length} files`)
+```
+
+### WebSocket Real-time Conversion
+
+```typescript
+// WebSocket server for real-time conversion
+import WebSocket from 'ws'
+
+const wss = new WebSocket.Server({ port: 8080 })
+
+wss.on('connection', (ws) => {
+  console.log('Client connected')
+
+  ws.on('message', async (data) => {
+    try {
+      const { type, markdown } = JSON.parse(data.toString())
+
+      if (type === 'convert') {
+        // Send conversion start signal
+        ws.send(JSON.stringify({ type: 'start' }))
+
+        // Stream conversion
+        const response = await fetch('http://localhost:3000/api/markdown-to-lyra', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ markdown })
+        })
+
+        const reader = response.body!.getReader()
+        const decoder = new TextDecoder()
+
+        while (true) {
+          const { done, value } = await reader.read()
+          if (done) break
+
+          const chunk = decoder.decode(value, { stream: true })
+          ws.send(JSON.stringify({ type: 'chunk', data: chunk }))
+        }
+
+        ws.send(JSON.stringify({ type: 'complete' }))
+      }
+    } catch (error) {
+      ws.send(JSON.stringify({
+        type: 'error',
+        message: error.message
+      }))
+    }
+  })
+
+  ws.on('close', () => {
+    console.log('Client disconnected')
+  })
+})
+
+// Client usage
+const ws = new WebSocket('ws://localhost:8080')
+
+ws.on('open', () => {
+  ws.send(JSON.stringify({
+    type: 'convert',
+    markdown: '## System\nYou are an assistant...'
+  }))
+})
+
+ws.on('message', (data) => {
+  const message = JSON.parse(data.toString())
+
+  switch (message.type) {
+    case 'start':
+      console.log('Conversion started')
+      break
+    case 'chunk':
+      process.stdout.write(message.data)
+      break
+    case 'complete':
+      console.log('\nConversion complete')
+      break
+    case 'error':
+      console.error('Error:', message.message)
+      break
+  }
+})
+```
+
+## Error Handling Examples
+
+### Retry Logic
+
+```typescript
+async function convertWithRetry(markdown: string, maxRetries = 3) {
+  for (let attempt = 1; attempt <= maxRetries; attempt++) {
+    try {
+      const response = await fetch('/api/markdown-to-lyra', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ markdown })
+      })
+
+      if (response.ok) {
+        return await response.text()
+      }
+
+      if (response.status >= 400 && response.status < 500) {
+        // Client error - don't retry
+        throw new Error(`Client error: ${response.status}`)
+      }
+
+      // Server error - retry
+      console.log(`Attempt ${attempt} failed, retrying...`)
+
+    } catch (error) {
+      if (attempt === maxRetries) {
+        throw error
+      }
+
+      // Exponential backoff
+      await new Promise(resolve =>
+        setTimeout(resolve, Math.pow(2, attempt) * 1000)
+      )
+    }
+  }
+}
+```
+
+### Validation with Fallback
+
+```typescript
+async function safeConvert(markdown: string) {
+  try {
+    const lyra = await convertMarkdownToLyra(markdown)
+
+    // Validate result
+    if (!isValidLyra(lyra)) {
+      console.warn('Generated invalid Lyra, attempting to fix...')
+      return fixLyraFormat(lyra)
+    }
+
+    return lyra
+
+  } catch (error) {
+    console.error('Conversion failed:', error)
+
+    // Fallback to basic structure
+    return generateFallbackLyra(markdown)
+  }
+}
+
+function isValidLyra(lyra: string): boolean {
+  // Basic validation checks
+  return lyra.includes('system:') &&
+         lyra.includes('task:') &&
+         !lyra.includes('Error:')
+}
+
+function fixLyraFormat(lyra: string): string {
+  // Attempt to fix common issues
+  return lyra
+    .replace(/^\s+/gm, '  ') // Fix indentation
+    .replace(/([^:]):([^:\s])/g, '$1: $2') // Fix spacing
+}
+
+function generateFallbackLyra(markdown: string): string {
+  return `system:
+  role:str: assistant
+
+task:
+  goal:str: process the provided input
+
+input:str: >
+  ${markdown.replace(/^#+ /gm, '').trim()}
+
+instructions:
+  - respond in valid Lyra format
+  - maintain accuracy`
+}
+```
+
+These examples show how to integrate the Lyra conversion API into various applications and handle common scenarios like streaming, error handling, and validation.

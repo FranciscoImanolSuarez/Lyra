@@ -1,0 +1,10 @@
+{
+  "index": "Introduction",
+  "syntax": "Syntax Guide",
+  "use-cases": "Use Cases",
+  "benchmarks": "Benchmarks",
+  "comparisons": "Comparisons",
+  "reference": "LLM Reference",
+  "api": "API & Tools",
+  "specification": "Specification"
+}

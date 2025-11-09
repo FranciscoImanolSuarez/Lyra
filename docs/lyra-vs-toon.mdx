@@ -1,0 +1,194 @@
+export const metadata = {
+  title: "Lyra vs TOON Comparison",
+  description: "Understanding the differences between Lyra and TOON formats"
+}
+
+# Lyra vs TOON
+
+Understanding when to use Lyra versus TOON and how they complement each other.
+
+## Philosophy Differences
+
+### Lyra: Human → LLM
+- **Primary audience**: Prompt engineers and developers
+- **Design goal**: Readable structured prompts
+- **Optimization**: Balance readability with token efficiency
+- **Use case**: Prompt templates, configurations, human-authored content
+
+### TOON: LLM → LLM
+- **Primary audience**: LLM agents communicating with each other
+- **Design goal**: Maximum token compression
+- **Optimization**: Extreme brevity over readability
+- **Use case**: Agent-to-agent protocols, high-frequency automated exchanges
+
+## Format Comparison
+
+### Same Data, Different Formats
+
+**Complex Product Catalog**
+
+**Lyra (Human-Readable)**
+```text
+catalog:
+  metadata:
+    store:str: TechMart
+    updated:date: 2024-01-15
+    currency:str: USD
+
+  products:
+    fields: id:num, name:str, category:str, price:num, specs:obj, available:bool
+    rows:
+      - 1, MacBook Pro 14, laptops, 1999, {cpu: M3, ram: 16GB, storage: 512GB}, true
+      - 2, Dell XPS 13, laptops, 1299, {cpu: Intel i7, ram: 16GB, storage: 1TB}, false
+      - 3, iPad Pro 12.9, tablets, 1099, {chip: M2, ram: 8GB, storage: 256GB}, true
+
+  filters:
+    price_range:
+      min:num: 500
+      max:num: 3000
+    categories:list: [laptops, tablets, phones, accessories]
+```
+
+**TOON (Ultra-Compressed)**
+```text
+cat|TechMart|2024-01-15|USD
+prod|1|MacBook Pro 14|laptops|1999|M3,16GB,512GB|1
+prod|2|Dell XPS 13|laptops|1299|Intel i7,16GB,1TB|0
+prod|3|iPad Pro 12.9|tablets|1099|M2,8GB,256GB|1
+filt|500,3000|laptops,tablets,phones,accessories
+```
+
+## Token Analysis
+
+| Format | Characters | Approx Tokens | Compression vs JSON |
+|--------|------------|---------------|---------------------|
+| JSON | 890 | 267 | 0% (baseline) |
+| Lyra | 625 | 187 | 30% reduction |
+| TOON | 285 | 85 | 68% reduction |
+
+## Compilation: Lyra → TOON
+
+Lyra can be compiled to TOON-style format for production use:
+
+### Lyra Source (Development)
+```text
+user_session:
+  id:str: session_001
+  user:
+    name:str: Alice Johnson
+    role:str: premium_user
+    preferences:
+      theme:str: dark
+      language:str: en-US
+
+  activity:
+    fields: action:str, timestamp:date, duration:num
+    rows:
+      - login, 2024-01-15T09:00:00Z, 0
+      - search, 2024-01-15T09:01:30Z, 45
+      - purchase, 2024-01-15T09:15:00Z, 180
+```
+
+### Compiled TOON (Production)
+```text
+sess|session_001|Alice Johnson|premium_user|dark,en-US
+act|login|2024-01-15T09:00:00Z|0
+act|search|2024-01-15T09:01:30Z|45
+act|purchase|2024-01-15T09:15:00Z|180
+```
+
+## When to Use Each
+
+### Use Lyra When:
+
+✅ **Prompt Engineering**
+- Writing prompt templates
+- Defining schemas for LLM outputs
+- Creating configuration files
+- Documenting data structures
+
+✅ **Development & Testing**
+- Prototyping agent communication
+- Debugging LLM responses
+- Writing tests and validation rules
+
+✅ **Human Collaboration**
+- Sharing prompt designs with team
+- Code reviews of prompt logic
+- Training materials and documentation
+
+### Use TOON When:
+
+✅ **Production Agent Communication**
+- High-frequency agent-to-agent messages
+- Real-time data streaming between LLMs
+- Batch processing with token limits
+
+✅ **Cost Optimization**
+- Large-scale LLM deployments
+- Token-sensitive applications
+- High-volume API calls
+
+✅ **Performance Critical**
+- Low-latency requirements
+- Bandwidth-constrained environments
+- Mobile/edge LLM applications
+
+## Hybrid Approach
+
+Many systems benefit from using both:
+
+### Development Pipeline
+```text
+1. Design in Lyra (human-readable)
+2. Test and validate with Lyra
+3. Compile to TOON for production
+4. Monitor and debug with Lyra equivalents
+```
+
+### Example: Multi-Agent System
+
+**Agent Configuration (Lyra)**
+```text
+agent_network:
+  coordinator:
+    name:str: task_coordinator
+    capabilities:list: [planning, delegation, monitoring]
+    communication_format:str: lyra
+
+  workers:
+    - name:str: data_processor
+      capabilities:list: [extraction, transformation]
+      communication_format:str: toon
+
+    - name:str: validator
+      capabilities:list: [verification, quality_check]
+      communication_format:str: toon
+```
+
+**Runtime Messages (TOON)**
+```text
+coord→proc|task_001|extract|user_data.json|schema_v2
+proc→valid|task_001|extracted|{users:15,products:8}|confidence:0.94
+valid→coord|task_001|approved|quality_score:0.87
+```
+
+## Best Practices
+
+### For Lyra Development
+1. Always start with clear field names
+2. Use consistent indentation (2 or 4 spaces)
+3. Include type annotations for schemas
+4. Document table structures clearly
+5. Test with target LLMs early
+
+### For TOON Production
+1. Establish clear field ordering conventions
+2. Use consistent delimiters throughout system
+3. Implement robust parsing with error recovery
+4. Maintain Lyra reference versions
+5. Monitor compression effectiveness
+
+---
+
+The choice between Lyra and TOON isn't either/or—it's about using the right tool for the right phase of your LLM workflow.

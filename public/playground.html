@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lyra Playground - Transform Markdown to Lyra Format</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #ffffff;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .header {
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .header-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .header-info .highlight {
+            color: #2563eb;
+            font-weight: 500;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 6px 12px;
+            font-size: 14px;
+            font-weight: 500;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            background: #f9fafb;
+            color: #374151;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn:hover {
+            background: #f3f4f6;
+            border-color: #9ca3af;
+        }
+
+        .main-container {
+            display: flex;
+            height: calc(100vh - 60px);
+        }
+
+        .panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-left {
+            border-right: 1px solid #e5e7eb;
+        }
+
+        .panel-header {
+            background: #f9fafb;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 48px;
+        }
+
+        .panel-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .panel-stats {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .panel-stats .efficiency {
+            color: #059669;
+            font-weight: 500;
+        }
+
+        .panel-content {
+            flex: 1;
+            position: relative;
+        }
+
+        .editor {
+            position: absolute;
+            inset: 0;
+            padding: 24px;
+            font-family: 'SF Mono', Monaco, Consolas, monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            border: none;
+            outline: none;
+            resize: none;
+            background: #ffffff;
+            color: #111827;
+        }
+
+        .output {
+            position: absolute;
+            inset: 0;
+            padding: 24px;
+            font-family: 'SF Mono', Monaco, Consolas, monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            background: #ffffff;
+            color: #111827;
+            white-space: pre-wrap;
+            overflow-y: auto;
+        }
+
+        .placeholder {
+            color: #9ca3af;
+        }
+
+        .loading {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            right: 16px;
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            border-radius: 6px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            color: #1d4ed8;
+        }
+
+        .error {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            right: 16px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 6px;
+            padding: 12px;
+            font-size: 14px;
+            color: #dc2626;
+        }
+
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid #dbeafe;
+            border-top: 2px solid #2563eb;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 4px;
+        }
+
+        .icon-btn {
+            padding: 6px;
+            border: none;
+            background: transparent;
+            color: #9ca3af;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.15s ease;
+        }
+
+        .icon-btn:hover {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .icon {
+            width: 16px;
+            height: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+
+            .panel-left {
+                border-right: none;
+                border-bottom: 1px solid #e5e7eb;
+            }
+
+            .header-info {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-left">
+            <div class="logo">Lyra Playground</div>
+            <div class="header-info">
+                <span>with</span>
+                <span class="highlight">react-markdown</span>
+                <span>•</span>
+                <span>With Streamdown</span>
+            </div>
+        </div>
+        <div class="header-buttons">
+            <button class="btn" onclick="loadExample('gfm')">GFM Demo</button>
+            <button class="btn" onclick="loadExample('simple')">Simple Prompt</button>
+            <button class="btn" onclick="loadExample('extraction')">Data Extraction</button>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <!-- Left Panel -->
+        <div class="panel panel-left">
+            <div class="panel-header">
+                <div class="panel-title">With react-markdown</div>
+                <div class="panel-stats" id="input-stats">0 characters</div>
+            </div>
+            <div class="panel-content">
+                <textarea
+                    class="editor"
+                    id="input-editor"
+                    placeholder="Enter your markdown or plain text here..."
+                ></textarea>
+            </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="panel">
+            <div class="panel-header">
+                <div class="panel-title">With Streamdown</div>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div class="panel-stats" id="output-stats">0 characters</div>
+                    <div class="action-buttons" id="action-buttons" style="display: none;">
+                        <button class="icon-btn" onclick="copyToClipboard()" title="Copy to clipboard">
+                            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                        </button>
+                        <button class="icon-btn" onclick="downloadLyra()" title="Download as .lyra file">
+                            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-content">
+                <div class="loading" id="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <span>Converting to Lyra format...</span>
+                </div>
+                <div class="error" id="error" style="display: none;">
+                    <strong>Error:</strong> <span id="error-message"></span>
+                </div>
+                <pre class="output" id="output">
+                    <span class="placeholder">Lyra output will appear here...</span>
+                </pre>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const inputEditor = document.getElementById('input-editor');
+        const output = document.getElementById('output');
+        const inputStats = document.getElementById('input-stats');
+        const outputStats = document.getElementById('output-stats');
+        const loading = document.getElementById('loading');
+        const error = document.getElementById('error');
+        const errorMessage = document.getElementById('error-message');
+        const actionButtons = document.getElementById('action-buttons');
+
+        let debounceTimer;
+        let currentOutput = '';
+
+        // Example templates
+        const examples = {
+            gfm: `# GitHub Flavored Markdown Features
+GFM extends standard Markdown with powerful features. Here's a comprehensive demo:
+
+## Tables
+| Feature | Standard MD | GFM |
+|---------|-------------|-----|
+| Tables | ❌ | ✅ |
+| Task Lists | ❌ | ✅ |
+| Strikethrough | ❌ | ✅ |
+
+## Task Lists
+- [x] Implement authentication
+- [x] Add database models
+- [ ] Deploy to production`,
+
+            simple: `## System
+You are a helpful assistant that explains complex topics simply.
+
+## Task
+Explain quantum computing to a 10-year-old.
+
+## Context
+The child is curious about science and technology.`,
+
+            extraction: `## System
+You are a data extraction specialist.
+
+## Task
+Extract product information from the following text.
+
+## Schema
+- name (string)
+- price (number)
+- brand (string)
+- category (string)
+
+## Input
+iPhone 15 Pro - $999 from Apple (Smartphones)
+Samsung Galaxy Watch - $299 from Samsung (Wearables)`
+        };
+
+        function loadExample(type) {
+            inputEditor.value = examples[type] || examples.gfm;
+            updateStats();
+            convert();
+        }
+
+        function updateStats() {
+            const inputLength = inputEditor.value.length;
+            const outputLength = currentOutput.length;
+
+            inputStats.textContent = `${inputLength.toLocaleString()} characters`;
+
+            if (outputLength > 0) {
+                const efficiency = Math.round((1 - outputLength / inputLength) * 100);
+                outputStats.innerHTML = `${outputLength.toLocaleString()} characters <span class="efficiency">${efficiency}% smaller</span>`;
+                actionButtons.style.display = 'flex';
+            } else {
+                outputStats.textContent = '0 characters';
+                actionButtons.style.display = 'none';
+            }
+        }
+
+        async function convert() {
+            const input = inputEditor.value.trim();
+
+            if (!input) {
+                currentOutput = '';
+                output.innerHTML = '<span class="placeholder">Lyra output will appear here...</span>';
+                updateStats();
+                return;
+            }
+
+            loading.style.display = 'flex';
+            error.style.display = 'none';
+            currentOutput = '';
+
+            try {
+                const response = await fetch('/api/markdown-to-lyra', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ markdown: input })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
+
+                output.textContent = '';
+
+                while (true) {
+                    const { done, value } = await reader.read();
+
+                    if (done) break;
+
+                    const chunk = decoder.decode(value, { stream: true });
+                    currentOutput += chunk;
+                    output.textContent = currentOutput;
+                    updateStats();
+                }
+
+            } catch (err) {
+                errorMessage.textContent = err.message;
+                error.style.display = 'block';
+                console.error('Conversion error:', err);
+            } finally {
+                loading.style.display = 'none';
+            }
+        }
+
+        async function copyToClipboard() {
+            if (!currentOutput) return;
+
+            try {
+                await navigator.clipboard.writeText(currentOutput);
+                // Could add visual feedback here
+            } catch (err) {
+                console.error('Failed to copy:', err);
+            }
+        }
+
+        function downloadLyra() {
+            if (!currentOutput) return;
+
+            const blob = new Blob([currentOutput], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'prompt.lyra';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Event listeners
+        inputEditor.addEventListener('input', () => {
+            updateStats();
+
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => {
+                convert();
+            }, 500);
+        });
+
+        // Load default example
+        loadExample('gfm');
+    </script>
+</body>
+</html>

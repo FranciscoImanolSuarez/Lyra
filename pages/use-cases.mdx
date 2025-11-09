@@ -1,0 +1,300 @@
+# Use Cases
+
+Lyra excels in scenarios where structured data meets natural language processing. Here are key applications.
+
+## 1. Data Extraction Prompts
+
+### Scenario: Extract structured data from unstructured text
+
+**Lyra Prompt:**
+
+```text
+system:
+  role:str: data extraction specialist
+  accuracy:str: high precision required
+  constraints:list:
+    - respond only in valid Lyra format
+    - preserve all numerical values exactly
+
+task:
+  goal:str: extract product information from e-commerce descriptions
+  focus:list:
+    - product names and specifications
+    - pricing and availability
+    - brand and category classification
+
+schema:
+  fields: name:str, brand:str, price:num, specs:obj, available:bool
+
+input:str: >
+  Check out the new Apple MacBook Pro 14-inch with M3 chip,
+  16GB RAM, and 512GB SSD for just $1,999. Also available:
+  Dell XPS 13 (Intel i7, 16GB RAM, 1TB SSD) at $1,299.
+  The MacBook is in stock, but the Dell is backordered.
+
+instructions:
+  - extract each product as a separate row
+  - include RAM and storage in specs object
+  - mark availability based on stock status
+```
+
+**Expected Response:**
+
+```text
+products:
+  fields: name:str, brand:str, price:num, specs:obj, available:bool
+  rows:
+    - MacBook Pro 14-inch, Apple, 1999, {chip: M3, ram: 16GB, storage: 512GB SSD}, true
+    - XPS 13, Dell, 1299, {cpu: Intel i7, ram: 16GB, storage: 1TB SSD}, false
+```
+
+## 2. Workflow Orchestration
+
+### Scenario: Multi-step LLM processing pipeline
+
+```text
+workflow:
+  name:str: content analysis pipeline
+  version:str: 2.1
+
+  context:
+    input_type:str: social media posts
+    output_type:str: moderation report
+
+  steps:
+    - step:num: 1
+      name:str: sentiment_analysis
+      agent:str: sentiment_analyzer
+      input_schema:
+        fields: post_id:str, content:str, author:str
+      output_schema:
+        fields: post_id:str, sentiment:str, confidence:num
+      config:
+        model:str: claude-3.5-sonnet
+        temperature:num: 0.1
+
+    - step:num: 2
+      name:str: toxicity_detection
+      agent:str: safety_classifier
+      depends_on:num: 1
+      input_schema:
+        fields: post_id:str, content:str, sentiment:str
+      output_schema:
+        fields: post_id:str, toxicity_score:num, categories:list
+      config:
+        threshold:num: 0.7
+
+    - step:num: 3
+      name:str: generate_report
+      agent:str: report_generator
+      depends_on:list: [1, 2]
+      output_schema:
+        fields: post_id:str, action:str, reason:str, confidence:num
+
+  error_handling:
+    retry_attempts:num: 3
+    fallback_action:str: manual_review
+```
+
+## 3. Agent Communication
+
+### Scenario: Multi-agent system coordination
+
+**Agent A → Agent B Message:**
+
+```text
+message:
+  from:str: search_agent
+  to:str: synthesis_agent
+  timestamp:date: 2024-01-15T10:30:00Z
+
+  task:
+    id:str: research_task_001
+    query:str: latest developments in quantum computing
+
+  results:
+    sources:
+      fields: url:str, title:str, relevance:num, date:date
+      rows:
+        - https://arxiv.org/abs/2024.001, Quantum Error Correction Advances, 0.95, 2024-01-10
+        - https://nature.com/quantum/2024/breakthrough, IBM's 1000-Qubit Processor, 0.87, 2024-01-12
+
+    summary:str: >
+      Recent breakthroughs focus on error correction and scaling.
+      IBM achieved 1000-qubit milestone with improved coherence times.
+
+  metadata:
+    processing_time:num: 245.7
+    confidence:num: 0.89
+    next_action:str: synthesis_required
+```
+
+## 4. Configuration and Schema Definition
+
+### Scenario: LLM pipeline configuration
+
+```text
+pipeline_config:
+  name:str: document_processor
+  version:str: 3.2.1
+
+  models:
+    primary:
+      name:str: claude-3.5-sonnet
+      temperature:num: 0.2
+      max_tokens:num: 4096
+    fallback:
+      name:str: gpt-4-turbo
+      temperature:num: 0.3
+      max_tokens:num: 3000
+
+  stages:
+    - name:str: extraction
+      enabled:bool: true
+      config:
+        chunk_size:num: 2000
+        overlap:num: 200
+
+    - name:str: summarization
+      enabled:bool: true
+      depends_on:str: extraction
+      config:
+        max_length:num: 500
+        style:str: academic
+
+    - name:str: classification
+      enabled:bool: false
+      config:
+        categories:list:
+          - research
+          - news
+          - opinion
+
+  output:
+    format:str: lyra
+    schema:
+      fields: title:str, summary:str, category:str, confidence:num
+```
+
+## 5. Prompt Contracts (Frontend ↔ Backend)
+
+### Scenario: API contract for LLM endpoint
+
+**Frontend Request:**
+
+```text
+request:
+  endpoint:str: /api/analyze-text
+  version:str: v1
+
+  payload:
+    input:
+      text:str: The quarterly earnings report shows...
+      analysis_type:str: financial_sentiment
+
+    config:
+      detail_level:str: comprehensive
+      include_confidence:bool: true
+      format:str: lyra_table
+
+  expected_response:
+    schema:
+      fields: aspect:str, sentiment:str, confidence:num, reasoning:str
+```
+
+**Backend Response Contract:**
+
+```text
+response:
+  status:str: success
+  processing_time:num: 1.2
+
+  data:
+    analysis:
+      fields: aspect:str, sentiment:str, confidence:num, reasoning:str
+      rows:
+        - revenue_growth, positive, 0.87, Strong Q4 performance exceeded projections
+        - cost_management, neutral, 0.62, Mixed signals in operational efficiency
+        - market_outlook, negative, 0.74, Concerns about competitive pressures
+
+  metadata:
+    model:str: claude-3.5-sonnet
+    timestamp:date: 2024-01-15T14:30:00Z
+    token_usage:num: 1250
+```
+
+## 6. Interactive Prompting
+
+### Scenario: Conversational data collection
+
+```text
+conversation:
+  id:str: interview_001
+  participant:str: product_manager
+
+  questions:
+    - q:num: 1
+      text:str: What are your top 3 feature priorities?
+      type:str: ranking
+      expected_format:
+        fields: priority:num, feature:str, reason:str
+
+    - q:num: 2
+      text:str: How do you measure success for each feature?
+      type:str: metrics
+      expected_format:
+        fields: feature:str, metric:str, target:num, timeframe:str
+
+  responses:
+    q1:
+      fields: priority:num, feature:str, reason:str
+      rows:
+        - 1, user_authentication, security compliance required
+        - 2, mobile_optimization, 60% traffic from mobile
+        - 3, analytics_dashboard, data-driven decision making
+
+    q2:
+      fields: feature:str, metric:str, target:num, timeframe:str
+      rows:
+        - user_authentication, adoption_rate, 0.85, 3_months
+        - mobile_optimization, page_load_time, 2.0, 6_weeks
+        - analytics_dashboard, daily_active_users, 500, 2_months
+```
+
+## 7. Testing and Validation
+
+### Scenario: LLM output validation framework
+
+```text
+test_suite:
+  name:str: extraction_validation
+  version:str: 1.4
+
+  test_cases:
+    - case_id:str: tc_001
+      name:str: basic_product_extraction
+      input:str: Apple iPhone 15 Pro costs $999
+      expected_output:
+        fields: name:str, brand:str, price:num
+        rows:
+          - iPhone 15 Pro, Apple, 999
+      validation_rules:
+        - rule:str: brand_must_match
+          value:str: Apple
+        - rule:str: price_range
+          min:num: 500
+          max:num: 2000
+
+    - case_id:str: tc_002
+      name:str: missing_price_handling
+      input:str: Samsung Galaxy S24 available soon
+      expected_output:
+        fields: name:str, brand:str, price:num
+        rows:
+          - Galaxy S24, Samsung, null
+      validation_rules:
+        - rule:str: graceful_null_handling
+          field:str: price
+```
+
+Each use case demonstrates Lyra's strength in maintaining structure while remaining readable and token-efficient.

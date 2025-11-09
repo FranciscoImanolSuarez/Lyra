@@ -1,0 +1,257 @@
+# API & Tools
+
+Tools and APIs for working with Lyra format.
+
+## Available APIs
+
+### Markdown to Lyra Converter
+Convert markdown prompts to Lyra format with real-time streaming.
+
+**Endpoint:** `POST /api/markdown-to-lyra`
+
+**Features:**
+- Real-time streaming conversion
+- Automatic section detection
+- Schema inference
+- Streamdown.ai compatible
+
+[View Documentation →](/api/markdown-to-lyra)
+
+## JavaScript/TypeScript Libraries
+
+### Parser & Generator
+```bash
+npm install lyra-parser
+```
+
+```typescript
+import { parseLyra, generateLyra } from 'lyra-parser'
+
+// Parse Lyra to JavaScript objects
+const data = parseLyra(`
+user:
+  name:str: Alice
+  age:num: 28
+`)
+
+// Generate Lyra from objects
+const lyra = generateLyra({
+  user: { name: "Alice", age: 28 }
+})
+```
+
+### Validator
+```bash
+npm install lyra-validator
+```
+
+```typescript
+import { validateLyra, validateSchema } from 'lyra-validator'
+
+const isValid = validateLyra(lyraText)
+const schemaErrors = validateSchema(schema, data)
+```
+
+## Command Line Tools
+
+### Lyra CLI
+```bash
+npm install -g lyra-cli
+
+# Convert formats
+lyra convert input.json --to lyra --output result.lyra
+lyra convert input.lyra --to json --output result.json
+
+# Validate syntax
+lyra validate document.lyra
+
+# Format/prettify
+lyra format messy.lyra --output clean.lyra
+
+# Compress to Lyra-C
+lyra compress verbose.lyra --output compact.lyra-c
+```
+
+### VS Code Extension
+```bash
+# Install from marketplace
+code --install-extension lyra-lang.lyra-vscode
+```
+
+**Features:**
+- Syntax highlighting
+- Auto-completion
+- Schema validation
+- Format on save
+- Snippet library
+
+## Online Tools
+
+### Interactive Playground
+Convert between JSON, YAML, and Lyra formats with live preview.
+
+**URL:** `https://lyra-format.com/playground`
+
+### Schema Generator
+Generate Lyra schemas from sample data.
+
+**URL:** `https://lyra-format.com/schema-generator`
+
+### Benchmark Tool
+Compare token efficiency between formats.
+
+**URL:** `https://lyra-format.com/benchmark`
+
+## Integration Examples
+
+### Express.js Middleware
+```typescript
+import express from 'express'
+import { parseLyra } from 'lyra-parser'
+
+const app = express()
+
+// Middleware to parse Lyra request bodies
+app.use('/api/lyra', (req, res, next) => {
+  if (req.headers['content-type'] === 'text/lyra') {
+    try {
+      req.body = parseLyra(req.body)
+      next()
+    } catch (error) {
+      res.status(400).json({ error: 'Invalid Lyra format' })
+    }
+  } else {
+    next()
+  }
+})
+```
+
+### FastAPI Integration
+```python
+from fastapi import FastAPI, HTTPException
+from lyra_python import parse_lyra, LyraParseError
+
+app = FastAPI()
+
+@app.post("/api/data")
+async def process_lyra(lyra_text: str):
+    try:
+        data = parse_lyra(lyra_text)
+        return {"success": True, "data": data}
+    except LyraParseError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+```
+
+### React Hook
+```typescript
+import { useState, useCallback } from 'react'
+import { parseLyra, generateLyra } from 'lyra-parser'
+
+export function useLyra(initialData = {}) {
+  const [data, setData] = useState(initialData)
+  const [lyraText, setLyraText] = useState(generateLyra(initialData))
+
+  const updateFromLyra = useCallback((text: string) => {
+    try {
+      const parsed = parseLyra(text)
+      setData(parsed)
+      setLyraText(text)
+      return { success: true }
+    } catch (error) {
+      return { success: false, error: error.message }
+    }
+  }, [])
+
+  const updateFromData = useCallback((newData: any) => {
+    setData(newData)
+    setLyraText(generateLyra(newData))
+  }, [])
+
+  return {
+    data,
+    lyraText,
+    updateFromLyra,
+    updateFromData
+  }
+}
+```
+
+## Language Support
+
+### Python
+```bash
+pip install lyra-python
+```
+
+```python
+from lyra import parse, generate, validate
+
+# Parse Lyra
+data = parse(lyra_text)
+
+# Generate Lyra
+lyra_text = generate(data)
+
+# Validate
+is_valid, errors = validate(lyra_text)
+```
+
+### Go
+```bash
+go get github.com/lyra-format/lyra-go
+```
+
+```go
+package main
+
+import (
+    "github.com/lyra-format/lyra-go"
+)
+
+func main() {
+    data, err := lyra.Parse(lyraText)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    generated := lyra.Generate(data)
+}
+```
+
+### Rust
+```toml
+[dependencies]
+lyra = "0.3.0"
+```
+
+```rust
+use lyra::{parse, generate, Value};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let data: Value = parse(lyra_text)?;
+    let generated = generate(&data)?;
+    Ok(())
+}
+```
+
+## Contributing
+
+### Parser Implementation
+Guidelines for implementing Lyra parsers in new languages:
+
+1. **Tokenization**: Handle indentation, types, and special characters
+2. **AST Building**: Create intermediate representation
+3. **Validation**: Type checking and schema validation
+4. **Error Handling**: Graceful error recovery
+5. **Testing**: Comprehensive test suite with edge cases
+
+### Testing Framework
+Standard test cases for parser implementations:
+
+```bash
+git clone https://github.com/lyra-format/test-suite
+cd test-suite
+./run-tests.sh your-parser-command
+```
+
+[View API Examples →](/api/examples)

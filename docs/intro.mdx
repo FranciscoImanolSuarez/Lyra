@@ -1,0 +1,143 @@
+export const metadata = {
+  title: "Introduction to Lyra",
+  description: "A human-first, token-friendly structured text format for LLM prompting"
+}
+
+# Introduction to Lyra
+
+Lyra is a structured text format designed specifically for prompt engineering and LLM communication. It bridges the gap between human readability and token efficiency, making it ideal for complex prompting scenarios.
+
+## What is Lyra?
+
+Lyra is a **human-first, token-friendly** dialect for structured data that:
+
+- Prioritizes readability for prompt engineers
+- Optimizes token usage for LLM efficiency
+- Maintains 100% JSON compatibility
+- Supports lightweight typing
+- Enables table-based data representation
+
+## Why Lyra?
+
+### The Problem with JSON in Prompting
+
+```json
+{
+  "system": {
+    "role": "data extraction specialist",
+    "constraints": [
+      "respond only in valid format",
+      "maintain original data accuracy"
+    ]
+  },
+  "task": {
+    "goal": "extract product information from text",
+    "format": "structured table output"
+  },
+  "schema": {
+    "fields": [
+      {"name": "name", "type": "string"},
+      {"name": "brand", "type": "string"},
+      {"name": "price", "type": "number"}
+    ]
+  }
+}
+```
+
+### The Lyra Solution
+
+```text
+system:
+  role:str: data extraction specialist
+  constraints:list:
+    - respond only in valid format
+    - maintain original data accuracy
+
+task:
+  goal:str: extract product information from text
+  format:str: structured table output
+
+schema:
+  fields: name:str, brand:str, price:num
+```
+
+## Core Features
+
+### 1. Indentation-Based Structure
+
+Like Python or YAML, Lyra uses indentation to show hierarchy:
+
+```text
+user:
+  profile:
+    name:str: Alice Johnson
+    preferences:
+      theme:str: dark
+      notifications:bool: true
+```
+
+### 2. Lightweight Typing
+
+Optional type annotations provide clarity without verbosity:
+
+```text
+product:
+  id:num: 12345
+  name:str: Laptop
+  price:num: 899.99
+  available:bool: true
+  tags:list:
+    - electronics
+    - computers
+```
+
+### 3. Table Support
+
+Efficient representation of tabular data:
+
+```text
+inventory:
+  fields: id:num, name:str, stock:num, price:num
+  rows:
+    - 1, Laptop, 15, 899.99
+    - 2, Mouse, 50, 29.99
+    - 3, Keyboard, 25, 79.99
+```
+
+### 4. Compact Mode (Lyra-C)
+
+For production use where tokens matter:
+
+```text
+# Standard Lyra
+system:
+  role:str: assistant
+  temperature:num: 0.7
+
+# Lyra-C
+sys:
+  r:s: assistant
+  t:n: 0.7
+```
+
+## Getting Started
+
+The simplest Lyra document is just key-value pairs:
+
+```text
+name:str: Hello World
+version:num: 1.0
+active:bool: true
+```
+
+This converts to JSON as:
+
+```json
+{
+  "name": "Hello World",
+  "version": 1.0,
+  "active": true
+}
+```
+
+Ready to dive deeper? Check out the [Syntax Guide](/docs/syntax) or explore [Use Cases](/docs/cases).

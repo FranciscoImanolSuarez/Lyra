@@ -1,0 +1,49 @@
+{
+  "name": "lyra",
+  "version": "0.3.0",
+  "private": true,
+  "description": "A human-first, token-friendly structured text format for LLM prompting",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "^14.0.0",
+    "nextra": "^2.13.0",
+    "nextra-theme-docs": "^2.13.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "autoprefixer": "^10.0.0",
+    "eslint": "^8.0.0",
+    "eslint-config-next": "^14.0.0",
+    "postcss": "^8.0.0",
+    "tailwindcss": "^3.3.0",
+    "typescript": "^5.0.0"
+  },
+  "keywords": [
+    "llm",
+    "prompting",
+    "structured-data",
+    "json",
+    "yaml",
+    "parsing",
+    "ai",
+    "token-efficiency"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/lyra.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
