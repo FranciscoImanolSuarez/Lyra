@@ -1,8 +1,8 @@
 # 📖 Lyra Syntax Guide: Complete Reference
 
-Esta guía completa cubre todos los aspectos de la sintaxis de Lyra, desde tipos de datos básicos hasta estructuras avanzadas para prompts LLM.
+This comprehensive guide covers all aspects of Lyra syntax, from basic data types to advanced structures for LLM prompts.
 
-## 🎯 Filosofía de la Sintaxis
+## 🎯 Syntax Philosophy
 
 ```lyra
 syntax_principles:
@@ -33,15 +33,15 @@ empty:str: ""
 special:str: "Email: user@domain.com (2024)"
 ```
 
-#### Strings Multi-línea
+#### Multi-line Strings
 ```lyra
-# Folded style (une líneas con espacios)
+# Folded style (joins lines with spaces)
 description:str: >
-  Esta es una descripción larga
-  que se extiende por múltiples líneas
-  y será unida con espacios.
+  This is a long description
+  that spans multiple lines
+  and will be joined with spaces.
 
-# Literal style (preserva saltos de línea)
+# Literal style (preserves line breaks)
 poem:str: |
   Roses are red
   Violets are blue
@@ -50,12 +50,12 @@ poem:str: |
 
 # Block scalar style
 readme:str: |+
-  # Mi Proyecto
+  # My Project
 
-  Este proyecto utiliza Lyra para
-  configuración y documentación.
+  This project uses Lyra for
+  configuration and documentation.
 
-  ## Instalación
+  ## Installation
   npm install lyra-tools
 ```
 
@@ -262,11 +262,11 @@ database_config:
   default_connection:ref: connections.primary
 ```
 
-### **Tables (Tablas) - Característica Estrella** ⭐
+### **Tables - Star Feature** ⭐
 
-Las tablas son la característica más poderosa de Lyra para representación eficiente de datos.
+Tables are the most powerful feature of Lyra for efficient data representation.
 
-#### Tablas Básicas
+#### Basic Tables
 ```lyra
 # Tabla simple
 employees:
@@ -468,10 +468,10 @@ settings:
 
 Lyra incluye bloques especiales reservados para ingeniería de prompts, optimizados para LLMs.
 
-### **Estructura Básica de Prompts**
+### **Basic Prompt Structure**
 
 ```lyra
-# Template básico para prompts
+# Basic template for prompts
 llm_prompt:
   system:
     role:str: AI assistant specialist
@@ -697,18 +697,18 @@ user:
   # Edad del usuario en años
   age:num: 28
 
-# Comentarios multi-línea
+# Multi-line comments
 ###
-Esta es la configuración para el
-sistema de autenticación de usuarios.
-Versión: 2.1.0
-Mantenedor: Alice Johnson
+This is the configuration for the
+user authentication system.
+Version: 2.1.0
+Maintainer: Alice Johnson
 ###
 auth:
   enabled:bool: true
   provider:str: oauth2
 
-# Comentarios de documentación
+# Documentation comments
 ##!
 @description: User profile configuration
 @version: 1.2.0
@@ -738,7 +738,7 @@ api_config:
       last_updated:date: 2024-01-15
       maintainer:str: API Team
 
-  # Configuración actual
+  # Current configuration
   settings:
     base_url:str: https://api.company.com/v2
     timeout:num: 30
@@ -796,16 +796,16 @@ tags: [python javascript]  # missing commas
 
 #### ✅ Forma Correcta
 ```lyra
-# Correcto: Tipo apropiado
+# Correct: Appropriate type
 age:num: 28
 
-# Correcto: Sintaxis completa
+# Correct: Complete syntax
 username:str: Alice
 
-# Correcto: Boolean válido
+# Correct: Valid boolean
 active:bool: true
 
-# Correcto: Lista bien formada
+# Correct: Well-formed list
 tags:list: [python, javascript]
 ```
 
@@ -907,4 +907,4 @@ conclusion:str: >
   human readability.
 ```
 
-**🚀 ¡Domina la sintaxis de Lyra y optimiza tus prompts como un profesional!**
+**🚀 Master Lyra syntax and optimize your prompts like a pro!**

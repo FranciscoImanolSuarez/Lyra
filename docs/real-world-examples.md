@@ -78,9 +78,9 @@ review_analysis:
 
 ## 🏥 Healthcare & Medical
 
-### **Diagnóstico Asistido**
+### **Assisted Diagnosis**
 ```lyra
-# Template para análisis de síntomas (educacional)
+# Template for symptom analysis (educational)
 medical_analysis:
   system:
     role:str: medical information assistant
@@ -171,7 +171,7 @@ adaptive_assessment:
 
 ### **Model Training Configuration**
 ```lyra
-# Configuración para entrenamiento de modelo ML
+# ML model training configuration
 ml_training_config:
   model:
     architecture:str: transformer
@@ -427,4 +427,4 @@ efficiency_analysis:
     maintaining full semantic clarity.
 ```
 
-Estos ejemplos demuestran cómo Lyra se adapta a **cualquier dominio profesional**, manteniendo **claridad semántica** y **eficiencia de tokens** en aplicaciones del mundo real.
+These examples demonstrate how Lyra adapts to **any professional domain**, maintaining **semantic clarity** and **token efficiency** in real-world applications.

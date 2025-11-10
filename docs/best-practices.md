@@ -398,7 +398,7 @@ llm_prompt:
 
 #### ✅ Good: Production-Ready Config
 ```lyra
-# Configuración robusta para APIs
+# Robust API configuration
 api_config:
   service:
     name:str: user_management_api

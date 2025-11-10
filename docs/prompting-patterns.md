@@ -24,9 +24,9 @@ schema:
   fields: ${expected_fields}
 ```
 
-### **Patrón 2: Few-Shot Learning**
+### **Pattern 2: Few-Shot Learning**
 ```lyra
-# Template para aprendizaje con ejemplos
+# Template for learning with examples
 learning:
   strategy:str: few_shot
   examples:num: ${shot_count}
@@ -305,16 +305,16 @@ prompt_test:
 
 ## 🎯 Best Practices Checklist
 
-- [ ] **Estructura clara**: system → task → input → schema
-- [ ] **Tipos explícitos**: Siempre especificar `:str`, `:num`, etc.
-- [ ] **Constraints definidos**: Lista de reglas y limitaciones
-- [ ] **Schema de output**: Formato esperado bien definido
-- [ ] **Ejemplos incluidos**: Few-shot cuando sea apropiado
-- [ ] **Token budget**: Considerar límites de context window
-- [ ] **Validación**: Criterios de éxito medibles
-- [ ] **Fallbacks**: Qué hacer ante errores o ambigüedad
+- [ ] **Clear structure**: system → task → input → schema
+- [ ] **Explicit types**: Always specify `:str`, `:num`, etc.
+- [ ] **Defined constraints**: List of rules and limitations
+- [ ] **Output schema**: Well-defined expected format
+- [ ] **Included examples**: Few-shot when appropriate
+- [ ] **Token budget**: Consider context window limits
+- [ ] **Validation**: Measurable success criteria
+- [ ] **Fallbacks**: What to do on errors or ambiguity
 
-## 🚀 Próximos Patrones
+## 🚀 Next Patterns
 
 - **Graph RAG**: Navegación de knowledge graphs
 - **Tool Calling**: Integración con APIs externas

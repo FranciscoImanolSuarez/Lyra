@@ -131,10 +131,10 @@ function jsonToLyra(jsonObject, indent = 0) {
 
 ## 📋 YAML → Lyra Migration
 
-### **Ventajas sobre YAML**
-- **Tipos explícitos** vs inferencia ambigua
-- **Sintaxis más consistente** para LLMs
-- **Mejor handling de tablas**
+### **Advantages over YAML**
+- **Explicit types** vs ambiguous inference
+- **More consistent syntax** for LLMs
+- **Better table handling**
 
 #### ❌ YAML Original (156 tokens)
 ```yaml

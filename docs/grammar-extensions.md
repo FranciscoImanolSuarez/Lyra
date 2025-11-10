@@ -26,13 +26,13 @@ current_user: @user_template
 ### 2. **Comentarios Inline y de Bloque**
 ```lyra
 system:
-  role:str: analyst  # Rol principal del sistema
+  role:str: analyst  # Main system role
 
-  # Configuración de comportamiento
-  # Múltiples líneas permitidas
+  # Behavior configuration
+  # Multiple lines allowed
   constraints:list:
     - be precise with calculations
-    - cite data sources  # Siempre incluir fuentes
+    - cite data sources  # Always include sources
 ```
 
 ### 3. **Tipos Extendidos**

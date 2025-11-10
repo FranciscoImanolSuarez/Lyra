@@ -89,7 +89,7 @@ flexible_data:
     status:str: success
     data:obj: {...}
 
-  # Configuración flexible
+  # Flexible configuration
   setting_value:union[str,num,bool]: true
 ```
 
@@ -234,22 +234,22 @@ financial_data:
 
 ### **Technical Types**
 ```lyra
-# Tipos técnicos especializados
+# Specialized technical types
 system_config:
-  # Configuración de red
+  # Network configuration
   network:
     ip_address:ipv4: 192.168.1.100
     ip_range:cidr: 192.168.1.0/24
     mac_address:mac: 00:1B:44:11:3A:B7
     port:port_number: 8080
 
-  # Configuración de base de datos
+  # Database configuration
   database:
     connection_string:db_uri: postgresql://user:pass@localhost:5432/mydb
     pool_size:positive_int[1,100]: 20
     timeout:duration: 30s
 
-  # Configuración de API
+  # API configuration
   api:
     endpoint:url: https://api.example.com/v1
     api_key:secret: ${API_KEY}
@@ -417,7 +417,7 @@ transformations:
     humanize_duration:transform[duration->str]: human_readable
     localize_dates:transform[date->str]: user_locale
 
-# Ejemplo de uso
+# Usage example
 user_data:
   raw_name:str: "  Alice Johnson  "
   processed_name:transform[trim]: "Alice Johnson"

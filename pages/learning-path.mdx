@@ -27,11 +27,11 @@ learning_path:
 
 ### **Lección 1.1: Tu Primer Lyra**
 ```lyra
-# ¡Hola, Lyra! 👋
-saludo:
-  mensaje:str: Hola mundo
-  idioma:str: español
-  activo:bool: true
+# Hello, Lyra! 👋
+greeting:
+  message:str: Hello world
+  language:str: english
+  active:bool: true
 ```
 
 **💡 Regla de oro:** `clave:tipo: valor`
@@ -240,9 +240,9 @@ evaluacion_codigo:
     fields: criterio:str, puntuacion:num[1,10], comentarios:str
 ```
 
-### **Ejercicio Avanzado: RAG Pipeline**
+### **Advanced Exercise: RAG Pipeline**
 ```lyra
-# Diseña configuración para RAG
+# Design RAG configuration
 rag_system:
   retrieval:
     method:str: semantic_search
@@ -270,13 +270,13 @@ rag_system:
 | `{"name": "value"}` | `name:str: value` | ~40% |
 | `[{"id": 1}, {"id": 2}]` | `items: fields: id:num rows: - 1 - 2` | ~60% |
 | XML nested | Indentación Lyra | ~50% |
-| YAML verbose | Lyra tipado | ~30% |
+| YAML verbose | Lyra typed | ~30% |
 
-## 🚀 Siguientes Pasos
+## 🚀 Next Steps
 
-1. **Practica** con ejemplos reales de tu dominio
-2. **Experimenta** con el playground: `/playground.html`
-3. **Mide** token reduction en tus casos de uso
-4. **Contribuye** con nuevos patrones y ejemplos
+1. **Practice** with real examples from your domain
+2. **Experiment** with the playground: `/playground.html`
+3. **Measure** token reduction in your use cases
+4. **Contribute** with new patterns and examples
 
-**¡Felicidades! Ahora eres un experto en Lyra! 🎉**
+**Congratulations! You are now a Lyra expert! 🎉**
