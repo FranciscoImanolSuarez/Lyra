@@ -16,7 +16,7 @@ const config: DocsThemeConfig = {
     </span>
   ),
   project: {
-    link: 'https://github.com/yourusername/lyra',
+    link: 'https://github.com/FranciscoImanolSuarez/lyra',
   },
   chat: {
     link: 'https://discord.gg',
@@ -29,12 +29,12 @@ const config: DocsThemeConfig = {
       </svg>
     )
   },
-  docsRepositoryBase: 'https://github.com/yourusername/lyra/tree/main',
+  docsRepositoryBase: 'https://github.com/FranciscoImanolSuarez/lyra/tree/main',
   footer: {
     text: (
       <span>
         MIT {new Date().getFullYear()} ©{' '}
-        <a href="https://github.com/yourusername/lyra" target="_blank">
+        <a href="https://github.com/FranciscoImanolSuarez/lyra" target="_blank">
           Lyra Team
         </a>
         . Made for the LLM era.
@@ -82,7 +82,7 @@ const config: DocsThemeConfig = {
   banner: {
     key: 'lyra-v0.3-release',
     text: (
-      <a href="https://github.com/yourusername/lyra/releases" target="_blank">
+      <a href="https://github.com/FranciscoImanolSuarez/lyra/releases" target="_blank">
         🎉 Lyra v0.3 is released! Read more →
       </a>
     )

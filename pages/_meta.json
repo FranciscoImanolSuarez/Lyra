@@ -1,10 +1,41 @@
 {
-  "index": "Introduction",
-  "syntax": "Syntax Guide",
-  "use-cases": "Use Cases",
-  "benchmarks": "Benchmarks",
-  "comparisons": "Comparisons",
-  "reference": "LLM Reference",
-  "api": "API & Tools",
-  "specification": "Specification"
+  "index": "🏠 Introduction",
+  "---": {
+    "type": "separator",
+    "title": "Getting Started"
+  },
+  "quick-intro": "🚀 Quick Intro",
+  "learning-path": "🎓 Learning Path",
+  "llm-quick-start": "⚡ LLM Quick Start",
+  "syntax": "📖 Syntax Guide",
+  "--": {
+    "type": "separator",
+    "title": "Core Documentation"
+  },
+  "type-system-advanced": "🔬 Advanced Type System",
+  "grammar-extensions": "📝 Grammar Extensions",
+  "best-practices": "🏆 Best Practices",
+  "prompting-patterns": "🎯 Prompting Patterns",
+  "-": {
+    "type": "separator",
+    "title": "Tools & Guides"
+  },
+  "token-optimization": "⚡ Token Optimization",
+  "migration-guide": "🔄 Migration Guide",
+  "llm-import-urls": "🔗 LLM Import URLs",
+  "----": {
+    "type": "separator",
+    "title": "Examples & Reference"
+  },
+  "real-world-examples": "🌍 Real World Examples",
+  "use-cases": "🎯 Use Cases",
+  "benchmarks": "📊 Benchmarks",
+  "comparisons": "⚖️ Comparisons",
+  "-----": {
+    "type": "separator",
+    "title": "Reference"
+  },
+  "specification": "📋 Language Specification",
+  "llm-reference": "🤖 LLM Reference",
+  "api-tools": "🔧 API & Tools"
 }

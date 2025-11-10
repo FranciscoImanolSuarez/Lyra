@@ -1,0 +1,194 @@
+/* Lyra Syntax Highlighting Styles */
+
+/* Base code block styling */
+.language-lyra,
+.language-lyra-c {
+  background-color: #1e1e1e !important;
+  color: #d4d4d4;
+  font-family: 'Fira Code', 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  border-radius: 8px;
+  padding: 16px;
+  overflow-x: auto;
+}
+
+/* Field names */
+.language-lyra .token.field-name,
+.language-lyra-c .token.field-name {
+  color: #9CDCFE;
+  font-weight: 500;
+}
+
+/* Types */
+.language-lyra .token.type,
+.language-lyra-c .token.type {
+  color: #4EC9B0;
+  font-weight: 500;
+}
+
+/* Type constraints */
+.language-lyra .token.type-constraint,
+.language-lyra .token.constraint,
+.language-lyra-c .token.type-constraint,
+.language-lyra-c .token.constraint {
+  color: #C586C0;
+  font-style: italic;
+}
+
+/* Strings */
+.language-lyra .token.string,
+.language-lyra-c .token.string {
+  color: #CE9178;
+}
+
+/* Numbers */
+.language-lyra .token.number,
+.language-lyra-c .token.number {
+  color: #B5CEA8;
+}
+
+/* Booleans */
+.language-lyra .token.boolean,
+.language-lyra-c .token.boolean {
+  color: #569CD6;
+  font-weight: 500;
+}
+
+/* Dates and timestamps */
+.language-lyra .token.datetime,
+.language-lyra .token.date,
+.language-lyra .token.duration,
+.language-lyra-c .token.datetime,
+.language-lyra-c .token.date,
+.language-lyra-c .token.duration {
+  color: #DCDCAA;
+  font-weight: 500;
+}
+
+/* Comments */
+.language-lyra .token.comment,
+.language-lyra-c .token.comment {
+  color: #6A9955;
+  font-style: italic;
+}
+
+.language-lyra .token.doc-comment,
+.language-lyra-c .token.doc-comment {
+  color: #608B4E;
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Table keywords */
+.language-lyra .token.table-keyword,
+.language-lyra-c .token.table-keyword {
+  color: #C586C0;
+  font-weight: 600;
+}
+
+/* List markers */
+.language-lyra .token.list-marker,
+.language-lyra-c .token.list-marker {
+  color: #DCDCAA;
+  font-weight: 600;
+}
+
+/* Operators */
+.language-lyra .token.operator,
+.language-lyra-c .token.operator {
+  color: #D4D4D4;
+}
+
+/* Punctuation */
+.language-lyra .token.punctuation,
+.language-lyra-c .token.punctuation {
+  color: #D4D4D4;
+}
+
+/* Special highlighting for Lyra blocks */
+.language-lyra .token.field-name[data-lyra-block],
+.language-lyra-c .token.field-name[data-lyra-block] {
+  color: #F44747;
+  font-weight: 600;
+}
+
+/* Lyra-C compact mode special styling */
+.language-lyra-c {
+  background-color: #0d1117 !important;
+  border-left: 4px solid #f78166;
+}
+
+.language-lyra-c .token.field-name {
+  color: #ffa657;
+}
+
+.language-lyra-c .token.type {
+  color: #56d364;
+}
+
+/* Enhanced code blocks for better readability */
+pre[class*="language-lyra"] {
+  margin: 1em 0;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Copy button styling */
+pre[class*="language-lyra"]:hover::before {
+  content: "📋 Copy";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Inline code styling */
+code.language-lyra {
+  background-color: rgba(110, 118, 129, 0.1);
+  color: #1f2328;
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+/* Dark mode inline code */
+@media (prefers-color-scheme: dark) {
+  code.language-lyra {
+    background-color: rgba(110, 118, 129, 0.2);
+    color: #e6edf3;
+  }
+}
+
+/* Table-like syntax highlighting */
+.language-lyra .token.table-row {
+  display: block;
+  margin-left: 20px;
+}
+
+.language-lyra .token.table-row .token.string:nth-child(odd) {
+  background-color: rgba(156, 220, 254, 0.1);
+}
+
+/* Special highlighting for prompt blocks */
+.language-lyra .prompt-block {
+  border-left: 3px solid #F44747;
+  padding-left: 12px;
+  background-color: rgba(244, 71, 71, 0.05);
+}
+
+/* Animation for new tokens */
+.language-lyra .token.field-name,
+.language-lyra .token.type {
+  transition: color 0.2s ease;
+}
+
+.language-lyra .token.field-name:hover,
+.language-lyra .token.type:hover {
+  opacity: 0.8;
+}

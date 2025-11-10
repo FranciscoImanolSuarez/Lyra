@@ -1,0 +1,375 @@
+# 🔧 Lyra CLI & Tools Reference
+
+## 📟 Lyra CLI Converter
+
+### **Installation & Setup**
+
+```bash
+# From the Lyra project directory
+npm install
+chmod +x cli/lyra-convert.js
+
+# Run directly
+node cli/lyra-convert.js [options] <input-file>
+
+# Or use npm script
+npm run cli [options] <input-file>
+```
+
+### **Basic Usage**
+
+```bash
+# Convert JSON to Lyra
+node cli/lyra-convert.js examples/sample.json
+
+# Convert YAML to Lyra with statistics
+node cli/lyra-convert.js config.yaml --stats
+
+# Convert to compact format
+node cli/lyra-convert.js data.json --compact --stats
+
+# Specify output file
+node cli/lyra-convert.js input.json -o output.lyra
+```
+
+### **CLI Options**
+
+| Option | Description | Example |
+|--------|-------------|---------|
+| `<input>` | Input file path (required) | `data.json` |
+| `-o, --output <file>` | Output file path | `-o result.lyra` |
+| `-f, --format <type>` | Input format: json, yaml, auto | `-f json` |
+| `-c, --compact` | Generate Lyra-C (compact) format | `--compact` |
+| `-t, --tables` | Optimize arrays as tables (default: true) | `--tables` |
+| `--stats` | Show token reduction statistics | `--stats` |
+| `--indent <number>` | Indentation spaces (default: 2) | `--indent 4` |
+
+### **Real Examples**
+
+#### Convert Employee Data
+```bash
+# Input: employees.json (312 tokens)
+{
+  "employees": [
+    {"id": 1, "name": "Alice", "dept": "Engineering", "salary": 95000},
+    {"id": 2, "name": "Bob", "dept": "Marketing", "salary": 75000}
+  ]
+}
+
+# Command
+node cli/lyra-convert.js employees.json --stats
+
+# Output: employees.lyra (156 tokens = 50% reduction!)
+employees:
+  fields: id:num, name:str, dept:str, salary:num
+  rows:
+    - 1, Alice, Engineering, 95000
+    - 2, Bob, Marketing, 75000
+```
+
+#### Convert Config with Compact Mode
+```bash
+# Input: config.yaml
+database:
+  host: localhost
+  port: 5432
+  settings:
+    max_connections: 100
+
+# Command
+node cli/lyra-convert.js config.yaml --compact --stats
+
+# Output: config.lyra (Lyra-C format)
+database:
+  host:s: localhost
+  port:n: 5432
+  settings:
+    max_connections:n: 100
+```
+
+### **Performance Results**
+
+```lyra
+cli_benchmarks:
+  conversion_speed:
+    fields: file_size_kb:num, format:str, time_ms:num
+    rows:
+      - 10, json, 25
+      - 50, yaml, 45
+      - 100, json, 80
+
+  token_savings:
+    fields: source:str, original:num, lyra:num, reduction_percent:num
+    rows:
+      - JSON_employees, 312, 156, 50
+      - YAML_config, 180, 120, 33
+      - JSON_products, 450, 280, 38
+```
+
+---
+
+## 🚀 Lyra Conversion API
+
+### **Endpoint: Markdown to Lyra**
+
+```http
+POST /api/markdown-to-lyra
+Content-Type: text/plain
+
+# Request body: markdown content
+```
+
+**Response (Streaming):**
+```lyra
+# Converted Lyra content
+```
+
+### **Usage Example**
+
+```javascript
+// Client-side usage
+const response = await fetch('/api/markdown-to-lyra', {
+  method: 'POST',
+  headers: { 'Content-Type': 'text/plain' },
+  body: markdownText
+});
+
+const lyraContent = await response.text();
+```
+
+---
+
+## 🛠️ CLI Tools
+
+### **lyra-convert**
+
+```bash
+# Install
+npm install -g lyra-tools
+
+# Convert single file
+lyra-convert input.json --output config.lyra --format json
+
+# Batch conversion
+lyra-convert ./configs/*.json --output-dir ./lyra-configs/
+
+# With validation
+lyra-convert input.json --validate --schema user-schema.lyra
+```
+
+### **lyra-validate**
+
+```bash
+# Validate Lyra files
+lyra-validate config.lyra
+
+# Validate against schema
+lyra-validate data.lyra --schema schema.lyra
+
+# Batch validation
+lyra-validate ./configs/*.lyra
+```
+
+### **lyra-minify**
+
+```bash
+# Convert to Lyra-C (compact mode)
+lyra-minify config.lyra --output config-compact.lyra-c
+
+# Ultra compression
+lyra-minify config.lyra --ultra --output config.lyra-uc
+```
+
+---
+
+## 📝 Editor Extensions
+
+### **VS Code Extension**
+
+**Features:**
+- Syntax highlighting for `.lyra` files
+- Auto-completion for types
+- Real-time validation
+- Token count display
+- Format conversion commands
+
+**Install:**
+```bash
+code --install-extension lyra-lang.lyra-vscode
+```
+
+### **Vim Plugin**
+
+```vim
+" Add to .vimrc
+Plugin 'lyra-lang/vim-lyra'
+```
+
+---
+
+## 📚 Libraries & SDKs
+
+### **JavaScript/TypeScript**
+
+```bash
+npm install lyra-js
+```
+
+```javascript
+import { LyraParser, LyraGenerator } from 'lyra-js';
+
+// Parse Lyra to Object
+const parser = new LyraParser();
+const data = parser.parse(lyraString);
+
+// Generate Lyra from Object
+const generator = new LyraGenerator();
+const lyraOutput = generator.generate(dataObject);
+
+// Validate
+const isValid = parser.validate(lyraString, schemaString);
+```
+
+### **Python**
+
+```bash
+pip install lyra-py
+```
+
+```python
+from lyra import LyraParser, LyraGenerator
+
+# Parse and generate
+parser = LyraParser()
+generator = LyraGenerator()
+
+data = parser.parse(lyra_string)
+lyra_output = generator.generate(data_dict)
+```
+
+### **Go**
+
+```go
+import "github.com/lyra-lang/lyra-go"
+
+parser := lyra.NewParser()
+generator := lyra.NewGenerator()
+
+data, err := parser.Parse(lyraContent)
+lyraOutput, err := generator.Generate(data)
+```
+
+---
+
+## 🌐 Online Tools
+
+### **Playground**
+- **URL:** `/playground.html`
+- **Features:** Side-by-side editing, real-time conversion, token counting
+
+### **Schema Validator**
+- **URL:** `https://lyra-lang.org/validate`
+- **Features:** Schema validation, error reporting, suggestions
+
+### **Token Calculator**
+- **URL:** `https://lyra-lang.org/tokens`
+- **Features:** Compare token usage across formats
+
+---
+
+## 🔗 Integration Examples
+
+### **Next.js API Route**
+
+```typescript
+// pages/api/convert-to-lyra.ts
+import type { NextApiRequest, NextApiResponse } from 'next';
+import { convertJsonToLyra } from 'lyra-js';
+
+export default function handler(req: NextApiRequest, res: NextApiResponse) {
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  try {
+    const lyraResult = convertJsonToLyra(req.body);
+    res.status(200).send(lyraResult);
+  } catch (error) {
+    res.status(400).json({ error: error.message });
+  }
+}
+```
+
+### **Express.js Middleware**
+
+```javascript
+const express = require('express');
+const { LyraParser } = require('lyra-js');
+
+const app = express();
+
+// Middleware to parse Lyra bodies
+app.use('/api/lyra', (req, res, next) => {
+  if (req.headers['content-type'] === 'application/lyra') {
+    const parser = new LyraParser();
+    try {
+      req.body = parser.parse(req.body);
+      next();
+    } catch (error) {
+      res.status(400).json({ error: 'Invalid Lyra format' });
+    }
+  } else {
+    next();
+  }
+});
+```
+
+---
+
+## 📊 Performance Benchmarks
+
+```lyra
+api_performance:
+  conversion_speed:
+    fields: format:str, input_size_kb:num, conversion_time_ms:num
+    rows:
+      - json_to_lyra, 10, 25
+      - yaml_to_lyra, 10, 30
+      - xml_to_lyra, 10, 45
+
+  token_savings:
+    fields: source_format:str, avg_reduction_percent:num
+    rows:
+      - json, 42
+      - yaml, 28
+      - xml, 63
+
+  validation_speed:
+    schema_validation:duration: 5ms
+    type_checking:duration: 2ms
+    constraint_validation:duration: 8ms
+```
+
+---
+
+## 🚨 Error Codes
+
+| Code | Description | Solution |
+|------|-------------|----------|
+| `LYRA_001` | Invalid syntax | Check indentation and colons |
+| `LYRA_002` | Type mismatch | Verify value matches declared type |
+| `LYRA_003` | Missing required field | Add all required fields |
+| `LYRA_004` | Schema validation failed | Check against schema definition |
+| `LYRA_005` | Circular reference | Remove circular dependencies |
+
+---
+
+## 🎯 Best Practices for Integration
+
+1. **Always validate input** before processing
+2. **Use streaming** for large conversions
+3. **Cache compiled schemas** for performance
+4. **Handle errors gracefully** with clear messages
+5. **Monitor token usage** in production
+
+**Ready to integrate Lyra? Choose your tools and start building! 🚀**

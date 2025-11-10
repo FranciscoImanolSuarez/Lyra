@@ -1,0 +1,28 @@
+database:
+  host:s: localhost
+  port:n: 5432
+  credentials:
+                      username:s: admin
+                      password:s: secret123
+  pools:
+                      f: name:s, size:n, timeout:n
+                                            rs:
+                                              - read_pool, 10, 30
+                                              - write_pool, 5, 60
+  settings:
+                      max_connections:n: 100
+                      log_level:s: debug
+api:
+  base_url:url: https://api.company.com/v1
+  timeout:n: 30
+  retries:n: 3
+  endpoints:
+                      f: path:s, method:s, auth:b, rate_limit:n
+                                            rs:
+                                              - /users, GET, true, 1000
+                                              - /products, GET, false, 2000
+features:
+  analytics:b: true
+  caching:b: false
+  logging:b: true
+  notifications:b: true

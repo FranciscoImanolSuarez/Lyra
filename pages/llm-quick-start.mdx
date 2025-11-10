@@ -1,0 +1,143 @@
+# ⚡ Lyra Quick Start for LLMs
+
+**TL;DR: Lyra is like YAML but optimized for LLM prompting with native table support and inline typing.**
+
+## 🚀 Instant Examples
+
+### Simple Object
+```lyra
+product:
+  name:str: iPhone 15 Pro
+  price:num: 999
+  available:bool: true
+  colors:list: [black, white, blue]
+```
+
+### Table (Better for repetitive data)
+```lyra
+products:
+  fields: name:str, price:num, category:str, rating:num
+  rows:
+    - iPhone 15 Pro, 999, smartphone, 4.8
+    - MacBook Pro, 1999, laptop, 4.7
+    - AirPods Pro, 249, audio, 4.6
+```
+
+### Complete Prompt Response
+```lyra
+system:
+  role:str: data extractor
+  expertise:str: e-commerce analysis
+
+task:
+  goal:str: extract product information from text
+  output_format:str: lyra table
+
+extracted_products:
+  fields: name:str, brand:str, price:num, category:str
+  rows:
+    - iPhone 15 Pro, Apple, 999, smartphone
+    - Galaxy S24, Samsung, 899, smartphone
+
+summary:
+  total_products:num: 2
+  avg_price:num: 949
+  categories:list: [smartphone]
+```
+
+## 📝 Type Reference
+
+| Type | Description | Example |
+|------|-------------|---------|
+| `str` | String/text | `name:str: Alice` |
+| `num` | Number | `age:num: 28` |
+| `bool` | Boolean | `active:bool: true` |
+| `date` | Date | `created:date: 2024-01-15` |
+| `list` | Array/list | `tags:list: [ai, ml]` |
+| `obj` | Nested object | `user:obj: {id: 1}` |
+
+## 🤔 Table vs Object Decision
+
+### ✅ Use Tables for:
+- Multiple similar items
+- Data with the same structure
+- Lists of products, users, records
+- When you want **maximum token efficiency**
+
+### ✅ Use Objects for:
+- Unique items
+- Variable structures
+- Nested data
+- Complex configuration
+
+## 🚫 Common Mistakes to Avoid
+
+```lyra
+# ❌ Quotes in tables (unnecessary)
+rows:
+  - 1, "Alice", true
+
+# ✅ No quotes (cleaner)
+rows:
+  - 1, Alice, true
+
+# ❌ Spaces around colons
+field : type : value
+
+# ✅ No space before type
+field:type: value
+
+# ❌ Mixed indentation
+user:
+    name: Alice    # 4 spaces
+  age: 28         # 2 spaces
+
+# ✅ Consistent indentation (2 spaces)
+user:
+  name: Alice
+  age: 28
+```
+
+## 📋 Checklist for Responding in Lyra
+
+1. **✅ Clear structure** - Organize information logically
+2. **✅ Use tables** for repetitive data (token savings)
+3. **✅ Include types** when important (`str`, `num`, etc.)
+4. **✅ Maintain readability** but be concise
+5. **✅ Add summary** or metadata if useful
+
+## 🎯 Quick Templates
+
+### Data Extraction
+```lyra
+system:
+  role:str: [your specialty]
+  constraints:list: [rule1, rule2]
+
+extracted_data:
+  fields: field1:type, field2:type
+  rows:
+    - value1, value2
+
+metadata:
+  confidence:num: 0.95
+  processing_time:num: 0.2
+```
+
+### Analysis Response
+```lyra
+analysis:
+  summary:str: [main conclusion]
+
+findings:
+  fields: category:str, value:num, significance:str
+  rows:
+    - metric1, 123, high
+    - metric2, 456, medium
+
+recommendations:list:
+  - recommendation 1
+  - recommendation 2
+```
+
+**Ready to use Lyra? Just follow the patterns above! 🚀**

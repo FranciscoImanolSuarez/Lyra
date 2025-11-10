@@ -1,0 +1,48 @@
+{
+  "employees": [
+    {
+      "id": 1,
+      "name": "Alice Johnson",
+      "department": "Engineering",
+      "salary": 95000,
+      "active": true,
+      "hire_date": "2023-01-15",
+      "email": "alice@company.com"
+    },
+    {
+      "id": 2,
+      "name": "Bob Smith",
+      "department": "Marketing",
+      "salary": 75000,
+      "active": true,
+      "hire_date": "2023-03-20",
+      "email": "bob@company.com"
+    },
+    {
+      "id": 3,
+      "name": "Carol Davis",
+      "department": "Design",
+      "salary": 80000,
+      "active": false,
+      "hire_date": "2022-11-10",
+      "email": "carol@company.com"
+    }
+  ],
+  "company": {
+    "name": "TechCorp",
+    "founded": "2020-01-15",
+    "headquarters": {
+      "address": "123 Tech Street",
+      "city": "San Francisco",
+      "country": "USA"
+    },
+    "departments": ["Engineering", "Marketing", "Design", "Sales"],
+    "total_employees": 250,
+    "public": true
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "generated": "2024-01-15T14:30:00Z",
+    "source": "HR System"
+  }
+}

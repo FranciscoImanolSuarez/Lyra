@@ -1,0 +1,36 @@
+database:
+  host: localhost
+  port: 5432
+  credentials:
+    username: admin
+    password: secret123
+  pools:
+    - name: read_pool
+      size: 10
+      timeout: 30
+    - name: write_pool
+      size: 5
+      timeout: 60
+  settings:
+    max_connections: 100
+    log_level: debug
+
+api:
+  base_url: https://api.company.com/v1
+  timeout: 30
+  retries: 3
+  endpoints:
+    - path: /users
+      method: GET
+      auth: true
+      rate_limit: 1000
+    - path: /products
+      method: GET
+      auth: false
+      rate_limit: 2000
+
+features:
+  analytics: true
+  caching: false
+  logging: true
+  notifications: true

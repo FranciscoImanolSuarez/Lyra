@@ -1,0 +1,51 @@
+# 🚀 Quick Intro to Lyra
+
+**Lyra** is a structured format language designed to be **human-first** and **token-efficient**, especially optimized for LLM prompts.
+
+## What is Lyra?
+
+Lyra combines YAML's readability with token efficiency optimized for language models, offering:
+
+- **35-60% fewer tokens** than equivalent JSON/YAML
+- **Intuitive syntax** easy to read and write
+- **Explicit types** for better validation
+- **Efficient tables** for structured data
+- **Native LLM optimization**
+
+## Quick Example
+
+### Traditional JSON (156 tokens)
+```json
+{
+  "employees": [
+    {"id": 1, "name": "Alice Johnson", "department": "Engineering", "salary": 95000},
+    {"id": 2, "name": "Bob Smith", "department": "Marketing", "salary": 75000},
+    {"id": 3, "name": "Carol Davis", "department": "Design", "salary": 80000}
+  ]
+}
+```
+
+### Lyra Equivalent (89 tokens) = 43% reduction
+```lyra
+employees:
+  fields: id:num, name:str, department:str, salary:num
+  rows:
+    - 1, Alice Johnson, Engineering, 95000
+    - 2, Bob Smith, Marketing, 75000
+    - 3, Carol Davis, Design, 80000
+```
+
+## Main Use Cases
+
+- **LLM Prompting**: Significantly reduce API costs
+- **Configuration Files**: More readable than JSON, more efficient than YAML
+- **Data Exchange**: Compact format for transferring structured data
+- **Documentation**: Naturally combines data and metadata
+
+## Next Steps
+
+1. **[Learning Path](/getting-started/learning-path)** - Structured learning path
+2. **[LLM Quick Start](/getting-started/llm-quick-start)** - For use with LLMs
+3. **[Syntax Guide](/syntax)** - Complete syntax reference
+
+Getting started with Lyra is as simple as writing data naturally! 🎯

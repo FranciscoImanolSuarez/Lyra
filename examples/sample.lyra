@@ -1,0 +1,24 @@
+employees:
+  fields: id:num, name:str, department:str, salary:num, active:bool, hire_date:date, email:email
+    rows:
+      - 1, Alice Johnson, Engineering, 95000, true, 2023-01-15, alice@company.com
+      - 2, Bob Smith, Marketing, 75000, true, 2023-03-20, bob@company.com
+      - 3, Carol Davis, Design, 80000, false, 2022-11-10, carol@company.com
+company:
+  name:str: TechCorp
+  founded:date: 2020-01-15
+  headquarters:
+                      address:str: 123 Tech Street
+                      city:str: San Francisco
+                      country:str: USA
+  departments:list:
+                      - Engineering
+                      - Marketing
+                      - Design
+                      - Sales
+  total_employees:num: 250
+  public:bool: true
+metadata:
+  version:str: 1.0.0
+  generated:datetime: 2024-01-15T14:30:00Z
+  source:str: HR System

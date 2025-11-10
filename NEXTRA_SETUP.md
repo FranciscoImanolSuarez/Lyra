@@ -1,98 +1,98 @@
 # Nextra Documentation Setup
 
-## ✅ Migración Completa a Nextra
+## ✅ Complete Migration to Nextra
 
-Hemos migrado exitosamente toda la documentación de Lyra a la estructura de Nextra. Aquí tienes todo lo necesario:
+We have successfully migrated all Lyra documentation to the Nextra structure. Here's everything you need:
 
-## 📁 Estructura Final
+## 📁 Final Structure
 
 ```
 lyra/
-├── package.json                    # ✅ Configurado con Nextra
-├── next.config.js                  # ✅ Configuración Nextra con fallback
-├── theme.config.tsx                # ✅ Tema personalizado Lyra
-├── tailwind.config.js              # ✅ Estilos personalizados
+├── package.json                    # ✅ Configured with Nextra
+├── next.config.js                  # ✅ Nextra configuration with fallback
+├── theme.config.tsx                # ✅ Custom Lyra theme
+├── tailwind.config.js              # ✅ Custom styles
 ├── pages/
-│   ├── _meta.json                  # ✅ Navegación principal
-│   ├── index.mdx                   # ✅ Página de inicio
-│   ├── syntax.mdx                  # ✅ Guía de sintaxis
-│   ├── use-cases.mdx               # ✅ Casos de uso
-│   ├── benchmarks.mdx              # ✅ Comparaciones de rendimiento
-│   ├── comparisons.mdx             # ✅ Lyra vs otros formatos
-│   ├── reference.mdx               # ✅ Referencia para LLMs
-│   ├── specification.mdx           # ✅ Especificación técnica
+│   ├── _meta.json                  # ✅ Main navigation
+│   ├── index.mdx                   # ✅ Homepage
+│   ├── syntax.mdx                  # ✅ Syntax guide
+│   ├── use-cases.mdx               # ✅ Use cases
+│   ├── benchmarks.mdx              # ✅ Performance comparisons
+│   ├── comparisons.mdx             # ✅ Lyra vs other formats
+│   ├── reference.mdx               # ✅ LLM reference
+│   ├── specification.mdx           # ✅ Technical specification
 │   └── api/
-│       ├── _meta.json              # ✅ Navegación API
-│       ├── index.mdx               # ✅ Descripción de APIs
-│       ├── examples.mdx            # ✅ Ejemplos con componente interactivo
-│       └── markdown-to-lyra.ts     # ✅ API de conversión streaming
+│       ├── _meta.json              # ✅ API navigation
+│       ├── index.mdx               # ✅ API description
+│       ├── examples.mdx            # ✅ Examples with interactive component
+│       └── markdown-to-lyra.ts     # ✅ Streaming conversion API
 ├── components/
-│   └── MarkdownToLyraConverter.tsx # ✅ Componente React interactivo
-├── docs/                           # 📚 Documentación original (mantener como referencia)
-└── spec/                          # 📋 Especificación técnica
+│   └── MarkdownToLyraConverter.tsx # ✅ Interactive React component
+├── docs/                           # 📚 Original documentation (keep as reference)
+└── spec/                          # 📋 Technical specification
 ```
 
-## 🚀 Cómo ejecutar Nextra
+## 🚀 How to Run Nextra
 
-### Opción 1: Instalación automática
+### Option 1: Automatic installation
 ```bash
-# Si tienes npm funcionando correctamente:
+# If npm is working properly:
 npm install nextra nextra-theme-docs
 npm run dev
 ```
 
-### Opción 2: Instalación manual (si hay problemas de permisos)
+### Option 2: Manual installation (if permission issues)
 ```bash
-# Arreglar permisos de npm:
+# Fix npm permissions:
 sudo chown -R $(whoami) ~/.npm
 npm cache clean --force
 
-# Luego instalar:
+# Then install:
 npm install nextra nextra-theme-docs
 npm run dev
 ```
 
-### Opción 3: Usar yarn (alternativo)
+### Option 3: Use yarn (alternative)
 ```bash
 yarn add nextra nextra-theme-docs
 yarn dev
 ```
 
-## ✨ Características Implementadas
+## ✨ Implemented Features
 
-### 🎨 Tema Personalizado
-- Logo Lyra con gradiente
-- Colores azul/púrpura
-- Enlaces a GitHub y Discord
-- Banner de release v0.3
-- Footer personalizado
+### 🎨 Custom Theme
+- Lyra logo with gradient
+- Blue/purple colors
+- Links to GitHub and Discord
+- v0.3 release banner
+- Custom footer
 
-### 📚 Documentación Completa
-- **Introducción**: Qué es Lyra y por qué usarlo
-- **Sintaxis**: Guía completa de sintaxis
-- **Casos de uso**: Aplicaciones del mundo real
-- **Benchmarks**: Comparaciones de rendimiento
-- **Comparaciones**: Lyra vs JSON/YAML/TOON/XML
-- **Referencia LLM**: Guía específica para LLMs
-- **Especificación**: Documentación técnica completa
+### 📚 Complete Documentation
+- **Introduction**: What is Lyra and why use it
+- **Syntax**: Complete syntax guide
+- **Use Cases**: Real-world applications
+- **Benchmarks**: Performance comparisons
+- **Comparisons**: Lyra vs JSON/YAML/TOON/XML
+- **LLM Reference**: Specific guide for LLMs
+- **Specification**: Complete technical documentation
 
-### 🛠️ API y Herramientas
-- **API de conversión**: Markdown → Lyra streaming
-- **Componente interactivo**: Conversor en tiempo real
-- **Ejemplos de código**: JavaScript, Python, Node.js
-- **Documentación de API**: Endpoints y ejemplos
+### 🛠️ API and Tools
+- **Conversion API**: Markdown → Lyra streaming
+- **Interactive component**: Real-time converter
+- **Code examples**: JavaScript, Python, Node.js
+- **API documentation**: Endpoints and examples
 
-### 🌊 Streaming con Streamdown.ai
-- Conversión en tiempo real
-- Compatible con streamdown.ai
-- Barra de progreso visual
-- Manejo de errores robusto
+### 🌊 Streaming with Streamdown.ai
+- Real-time conversion
+- Compatible with streamdown.ai
+- Visual progress bar
+- Robust error handling
 
-## 🔧 Configuración Técnica
+## 🔧 Technical Configuration
 
 ### Next.js Config
 ```javascript
-// Configuración con fallback automático
+// Configuration with automatic fallback
 try {
   const withNextra = require('nextra')({
     theme: 'nextra-theme-docs',
@@ -100,65 +100,65 @@ try {
   })
   module.exports = withNextra(nextConfig)
 } catch (error) {
-  module.exports = nextConfig // Fallback si Nextra no está disponible
+  module.exports = nextConfig // Fallback if Nextra is not available
 }
 ```
 
 ### Theme Config
 ```typescript
-// Tema personalizado con branding Lyra
+// Custom theme with Lyra branding
 const config: DocsThemeConfig = {
   logo: <LyraLogo />,
-  project: { link: 'https://github.com/yourusername/lyra' },
+  project: { link: 'https://github.com/FranciscoImanolSuarez/lyra' },
   primaryHue: 210,
   banner: { text: '🎉 Lyra v0.3 is released!' },
-  // ... más configuraciones
+  // ... more configurations
 }
 ```
 
-## 📖 URLs de Documentación
+## 📖 Documentation URLs
 
-Una vez que Nextra esté funcionando:
+Once Nextra is running:
 
-- **Inicio**: `http://localhost:3000`
-- **Sintaxis**: `http://localhost:3000/syntax`
-- **Casos de uso**: `http://localhost:3000/use-cases`
+- **Home**: `http://localhost:3000`
+- **Syntax**: `http://localhost:3000/syntax`
+- **Use Cases**: `http://localhost:3000/use-cases`
 - **Benchmarks**: `http://localhost:3000/benchmarks`
 - **API**: `http://localhost:3000/api`
-- **Conversor**: `http://localhost:3000/api/examples`
+- **Converter**: `http://localhost:3000/api/examples`
 
-## 🔗 URLs para LLMs
+## 🔗 URLs for LLMs
 
-Los LLMs pueden importar la documentación desde:
+LLMs can import documentation from:
 
 ```
-# Referencia rápida
-https://raw.githubusercontent.com/yourrepo/lyra/main/pages/reference.mdx
+# Quick reference
+https://raw.githubusercontent.com/FranciscoImanolSuarez/lyra/main/pages/reference.mdx
 
-# Especificación completa
-https://raw.githubusercontent.com/yourrepo/lyra/main/pages/specification.mdx
+# Complete specification
+https://raw.githubusercontent.com/FranciscoImanolSuarez/lyra/main/pages/specification.mdx
 
-# Guía de sintaxis
-https://raw.githubusercontent.com/yourrepo/lyra/main/pages/syntax.mdx
+# Syntax guide
+https://raw.githubusercontent.com/FranciscoImanolSuarez/lyra/main/pages/syntax.mdx
 ```
 
-## 🎯 Próximos Pasos
+## 🎯 Next Steps
 
-1. **Instalar Nextra** (si aún no funciona)
-2. **Subir a GitHub** y actualizar URLs
-3. **Deploy en Vercel** para documentación en vivo
-4. **Testear API** de conversión Markdown → Lyra
-5. **Compartir con LLMs** para feedback
+1. **Install Nextra** (if not working yet)
+2. **Push to GitHub** and update URLs
+3. **Deploy on Vercel** for live documentation
+4. **Test API** for Markdown → Lyra conversion
+5. **Share with LLMs** for feedback
 
-## 💡 Beneficios de Nextra
+## 💡 Benefits of Nextra
 
-- ✅ **Navegación automática** basada en `_meta.json`
-- ✅ **Búsqueda integrada** en toda la documentación
-- ✅ **Tema responsive** optimizado para móviles
-- ✅ **Syntax highlighting** automático para código
-- ✅ **SEO optimizado** con metadatos automáticos
-- ✅ **Componentes React** integrados en MDX
-- ✅ **Hot reload** para desarrollo rápido
-- ✅ **Deployment fácil** en Vercel/Netlify
+- ✅ **Automatic navigation** based on `_meta.json`
+- ✅ **Integrated search** across all documentation
+- ✅ **Responsive theme** optimized for mobile
+- ✅ **Automatic syntax highlighting** for code
+- ✅ **SEO optimized** with automatic metadata
+- ✅ **React components** integrated in MDX
+- ✅ **Hot reload** for rapid development
+- ✅ **Easy deployment** on Vercel/Netlify
 
-¡La documentación de Lyra está lista para ser una referencia de clase mundial! 🚀
+Lyra documentation is ready to be a world-class reference! 🚀
